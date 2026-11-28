@@ -26,7 +26,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError(
       0,
-      "The DemandOS API is not responding. Start the backend on port 8741, then retry.",
+      "The DemandOS API is not responding. Retry in a moment. On a local machine, start the backend on port 8741.",
     );
   }
 
