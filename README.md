@@ -8,6 +8,8 @@ DemandOS is a hackathon demo for a destination that already knows its famous mon
 
 The demo destination is **Livingstone / Victoria Falls, Zambia**. Every figure in the seed is synthetic and labelled **Simulated demo data**. Ad platforms and bookings are simulated in the product. There is no login, no live Meta or Google account, and no real booking engine.
 
+**Live demo:** [https://devdennie.github.io/demandos/](https://devdennie.github.io/demandos/)
+
 ## The problem
 
 A destination board buys broad ads for Victoria Falls in July and August. Those months fill themselves. The board cannot see that October at Devil's Pool is being searched and not booked, that the rhino walk is quiet in November, or that the museum is empty while the viewpoint queues. When a guest does book, the spend is not tied to the visit, so the board cannot prove the dollar.
@@ -50,6 +52,19 @@ Booking rate is confirmed bookings divided by monthly capacity. Saturation is th
 Weather suitability is how favourable conditions are for that visit, not a sunshine score. Rain lifts the museum and suppresses the rhino walk.
 
 The seed is built so the lead gap is Devil's Pool in October 2026 (score 71) and the fullest hotspot is the Victoria Falls rainforest walk in August.
+
+## GitHub Pages
+
+The live demo is a static export. GitHub Pages cannot run the FastAPI service, so that build answers `/api` in the browser with the same seed, the same score, and the template campaign generator. Campaigns, launches, and simulated bookings stay in `localStorage`. **Reset demo**, in the banner, clears them.
+
+A push to `main` builds `frontend/` with `NEXT_PUBLIC_STATIC_DEMO=1` and publishes `frontend/out` to the `gh-pages` branch. Pages should serve that branch from its root (`/`). The site is then at [https://devdennie.github.io/demandos/](https://devdennie.github.io/demandos/). Local development is unchanged: `npm run dev` still proxies `/api` to FastAPI on port 8741.
+
+```bash
+cd frontend
+npm run export
+```
+
+The export lands in `frontend/out`, with `basePath` and `assetPrefix` set to `/demandos`. Serve that directory under `/demandos` to preview the Pages site. A `.nojekyll` file is included so Pages serves the Next.js files as they are.
 
 ## Run it
 

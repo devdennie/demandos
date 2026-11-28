@@ -1,0 +1,499 @@
+{
+  "data_label": "Simulated demo data",
+  "source_name": "Simulated source",
+  "seeded_at": "2026-10-01T08:00:00.000Z",
+  "formula": "Opportunity score = 62% intent gap + 38% experience gap. Intent gap = search interest minus booking rate, floored at zero. Experience gap = weather suitability minus crowd level, floored at zero. Booking rate = confirmed bookings divided by monthly capacity. A period is a hotspot when saturation — the average of crowd level and booking rate — is 75 or above. Hotspots are listed separately so budget is not added to a full house. A score of 48 or more, below that saturation line, is a growth gap. A score of 28 to 47 is a watch.",
+  "weights": {
+    "intent_gap": 0.62,
+    "experience_gap": 0.38
+  },
+  "thresholds": {
+    "gap": 48,
+    "watch": 28,
+    "hotspot_saturation": 75
+  },
+  "destination": {
+    "slug": "livingstone",
+    "name": "Livingstone",
+    "country": "Zambia",
+    "region": "Southern Province",
+    "summary": "Livingstone is the Zambian town beside Mosi-oa-Tunya, the waterfall the world calls Victoria Falls. July and August fill themselves. The spend that gets wasted is the generic ad in those same months, while October at Devil's Pool, November with the rhinos, and the museum in town go half empty.",
+    "currency": "USD",
+    "data_label": "Simulated demo data",
+    "source_name": "Simulated source",
+    "seeded_at": "2026-10-01T08:00:00.000Z"
+  },
+  "periods": [
+    {
+      "key": "2026-03",
+      "label": "March 2026",
+      "season_note": "High water, green season. The gorge is full and the spray is heavy. Devil's Pool is closed.",
+      "start": "2026-03-01",
+      "end": "2026-03-31"
+    },
+    {
+      "key": "2026-05",
+      "label": "May 2026",
+      "season_note": "Peak volume over the Falls. Mornings are cooler. Devil's Pool stays closed.",
+      "start": "2026-05-01",
+      "end": "2026-05-31"
+    },
+    {
+      "key": "2026-07",
+      "label": "July 2026",
+      "season_note": "Dry-season peak. Clear views, busy lodges, and the school-holiday rush. The pool is still too high to swim.",
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    {
+      "key": "2026-08",
+      "label": "August 2026",
+      "season_note": "Peak holiday month. The viewpoints queue, the cruise decks fill, and Devil's Pool is only just opening.",
+      "start": "2026-08-01",
+      "end": "2026-08-31"
+    },
+    {
+      "key": "2026-10",
+      "label": "October 2026",
+      "season_note": "Low water. Devil's Pool is open. Days are hot, and mid-week is quiet.",
+      "start": "2026-10-01",
+      "end": "2026-10-31"
+    },
+    {
+      "key": "2026-11",
+      "label": "November 2026",
+      "season_note": "Late shoulder, before the rains. Wildlife is concentrated and international arrivals have thinned.",
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    }
+  ],
+  "attractions": [
+    {
+      "slug": "victoria-falls",
+      "name": "Victoria Falls rainforest walk",
+      "category": "nature",
+      "place": "Eastern Cataract",
+      "summary": "The main paid entry on the Zambian side: spray, the Knife-edge Bridge, and the view into the gorge.",
+      "typical_booking_usd": 90,
+      "typical_party": 2
+    },
+    {
+      "slug": "devils-pool",
+      "name": "Devil's Pool, Livingstone Island",
+      "category": "nature",
+      "place": "Livingstone Island",
+      "summary": "A seasonal swim at the lip of the Falls, reached by boat. Open only when the Zambezi is low.",
+      "typical_booking_usd": 320,
+      "typical_party": 2
+    },
+    {
+      "slug": "rhino-walk",
+      "name": "Mosi-oa-Tunya rhino walk",
+      "category": "wildlife",
+      "place": "Mosi-oa-Tunya National Park",
+      "summary": "A guided walk with the white rhinos in the national park beside the Falls.",
+      "typical_booking_usd": 150,
+      "typical_party": 2
+    },
+    {
+      "slug": "zambezi-cruise",
+      "name": "Zambezi sunset cruise",
+      "category": "cruise",
+      "place": "Zambezi, above the Falls",
+      "summary": "An evening cruise on the Zambezi above the Falls, where the river is at its widest.",
+      "typical_booking_usd": 140,
+      "typical_party": 2
+    },
+    {
+      "slug": "livingstone-museum",
+      "name": "Livingstone Museum",
+      "category": "heritage",
+      "place": "Town centre",
+      "summary": "Zambia's oldest museum: archaeology, ethnography, and the history of the Falls and the town.",
+      "typical_booking_usd": 48,
+      "typical_party": 4
+    },
+    {
+      "slug": "mukuni-village",
+      "name": "Mukuni Village visit",
+      "category": "culture",
+      "place": "Mukuni",
+      "summary": "A guided visit to Mukuni, the village most itineraries skip on the way to the viewpoint.",
+      "typical_booking_usd": 80,
+      "typical_party": 2
+    }
+  ],
+  "signals": [
+    {
+      "slug": "victoria-falls",
+      "period": "2026-03",
+      "search": 68,
+      "crowd": 42,
+      "weather": 58,
+      "bookings": 160,
+      "capacity": 420
+    },
+    {
+      "slug": "victoria-falls",
+      "period": "2026-05",
+      "search": 80,
+      "crowd": 58,
+      "weather": 66,
+      "bookings": 250,
+      "capacity": 420
+    },
+    {
+      "slug": "victoria-falls",
+      "period": "2026-07",
+      "search": 95,
+      "crowd": 86,
+      "weather": 90,
+      "bookings": 360,
+      "capacity": 420
+    },
+    {
+      "slug": "victoria-falls",
+      "period": "2026-08",
+      "search": 98,
+      "crowd": 93,
+      "weather": 86,
+      "bookings": 410,
+      "capacity": 420
+    },
+    {
+      "slug": "victoria-falls",
+      "period": "2026-10",
+      "search": 72,
+      "crowd": 48,
+      "weather": 90,
+      "bookings": 190,
+      "capacity": 420
+    },
+    {
+      "slug": "victoria-falls",
+      "period": "2026-11",
+      "search": 58,
+      "crowd": 34,
+      "weather": 80,
+      "bookings": 130,
+      "capacity": 420
+    },
+    {
+      "slug": "devils-pool",
+      "period": "2026-03",
+      "search": 22,
+      "crowd": 5,
+      "weather": 12,
+      "bookings": 4,
+      "capacity": 80
+    },
+    {
+      "slug": "devils-pool",
+      "period": "2026-05",
+      "search": 30,
+      "crowd": 6,
+      "weather": 18,
+      "bookings": 6,
+      "capacity": 80
+    },
+    {
+      "slug": "devils-pool",
+      "period": "2026-07",
+      "search": 48,
+      "crowd": 18,
+      "weather": 40,
+      "bookings": 16,
+      "capacity": 100
+    },
+    {
+      "slug": "devils-pool",
+      "period": "2026-08",
+      "search": 86,
+      "crowd": 64,
+      "weather": 78,
+      "bookings": 90,
+      "capacity": 140
+    },
+    {
+      "slug": "devils-pool",
+      "period": "2026-10",
+      "search": 92,
+      "crowd": 28,
+      "weather": 95,
+      "bookings": 26,
+      "capacity": 140
+    },
+    {
+      "slug": "devils-pool",
+      "period": "2026-11",
+      "search": 84,
+      "crowd": 48,
+      "weather": 90,
+      "bookings": 70,
+      "capacity": 140
+    },
+    {
+      "slug": "rhino-walk",
+      "period": "2026-03",
+      "search": 40,
+      "crowd": 22,
+      "weather": 48,
+      "bookings": 30,
+      "capacity": 160
+    },
+    {
+      "slug": "rhino-walk",
+      "period": "2026-05",
+      "search": 55,
+      "crowd": 40,
+      "weather": 70,
+      "bookings": 60,
+      "capacity": 170
+    },
+    {
+      "slug": "rhino-walk",
+      "period": "2026-07",
+      "search": 78,
+      "crowd": 74,
+      "weather": 88,
+      "bookings": 150,
+      "capacity": 180
+    },
+    {
+      "slug": "rhino-walk",
+      "period": "2026-08",
+      "search": 82,
+      "crowd": 80,
+      "weather": 86,
+      "bookings": 160,
+      "capacity": 180
+    },
+    {
+      "slug": "rhino-walk",
+      "period": "2026-10",
+      "search": 70,
+      "crowd": 36,
+      "weather": 90,
+      "bookings": 70,
+      "capacity": 180
+    },
+    {
+      "slug": "rhino-walk",
+      "period": "2026-11",
+      "search": 81,
+      "crowd": 24,
+      "weather": 84,
+      "bookings": 34,
+      "capacity": 180
+    },
+    {
+      "slug": "zambezi-cruise",
+      "period": "2026-03",
+      "search": 76,
+      "crowd": 26,
+      "weather": 73,
+      "bookings": 30,
+      "capacity": 150
+    },
+    {
+      "slug": "zambezi-cruise",
+      "period": "2026-05",
+      "search": 70,
+      "crowd": 46,
+      "weather": 74,
+      "bookings": 78,
+      "capacity": 160
+    },
+    {
+      "slug": "zambezi-cruise",
+      "period": "2026-07",
+      "search": 84,
+      "crowd": 70,
+      "weather": 88,
+      "bookings": 140,
+      "capacity": 170
+    },
+    {
+      "slug": "zambezi-cruise",
+      "period": "2026-08",
+      "search": 90,
+      "crowd": 88,
+      "weather": 92,
+      "bookings": 168,
+      "capacity": 180
+    },
+    {
+      "slug": "zambezi-cruise",
+      "period": "2026-10",
+      "search": 64,
+      "crowd": 40,
+      "weather": 94,
+      "bookings": 72,
+      "capacity": 160
+    },
+    {
+      "slug": "zambezi-cruise",
+      "period": "2026-11",
+      "search": 60,
+      "crowd": 38,
+      "weather": 86,
+      "bookings": 64,
+      "capacity": 160
+    },
+    {
+      "slug": "livingstone-museum",
+      "period": "2026-03",
+      "search": 48,
+      "crowd": 20,
+      "weather": 80,
+      "bookings": 40,
+      "capacity": 220
+    },
+    {
+      "slug": "livingstone-museum",
+      "period": "2026-05",
+      "search": 42,
+      "crowd": 24,
+      "weather": 74,
+      "bookings": 48,
+      "capacity": 220
+    },
+    {
+      "slug": "livingstone-museum",
+      "period": "2026-07",
+      "search": 55,
+      "crowd": 14,
+      "weather": 91,
+      "bookings": 30,
+      "capacity": 220
+    },
+    {
+      "slug": "livingstone-museum",
+      "period": "2026-08",
+      "search": 50,
+      "crowd": 28,
+      "weather": 88,
+      "bookings": 55,
+      "capacity": 220
+    },
+    {
+      "slug": "livingstone-museum",
+      "period": "2026-10",
+      "search": 46,
+      "crowd": 22,
+      "weather": 86,
+      "bookings": 50,
+      "capacity": 220
+    },
+    {
+      "slug": "livingstone-museum",
+      "period": "2026-11",
+      "search": 44,
+      "crowd": 18,
+      "weather": 78,
+      "bookings": 36,
+      "capacity": 220
+    },
+    {
+      "slug": "mukuni-village",
+      "period": "2026-03",
+      "search": 36,
+      "crowd": 16,
+      "weather": 55,
+      "bookings": 14,
+      "capacity": 100
+    },
+    {
+      "slug": "mukuni-village",
+      "period": "2026-05",
+      "search": 40,
+      "crowd": 22,
+      "weather": 68,
+      "bookings": 22,
+      "capacity": 100
+    },
+    {
+      "slug": "mukuni-village",
+      "period": "2026-07",
+      "search": 58,
+      "crowd": 48,
+      "weather": 84,
+      "bookings": 50,
+      "capacity": 110
+    },
+    {
+      "slug": "mukuni-village",
+      "period": "2026-08",
+      "search": 62,
+      "crowd": 58,
+      "weather": 86,
+      "bookings": 70,
+      "capacity": 110
+    },
+    {
+      "slug": "mukuni-village",
+      "period": "2026-10",
+      "search": 63,
+      "crowd": 22,
+      "weather": 90,
+      "bookings": 24,
+      "capacity": 100
+    },
+    {
+      "slug": "mukuni-village",
+      "period": "2026-11",
+      "search": 52,
+      "crowd": 30,
+      "weather": 82,
+      "bookings": 28,
+      "capacity": 100
+    }
+  ],
+  "heroes": [
+    {
+      "slug": "devils-pool",
+      "month": 10,
+      "audience": "Adults 25–44 in South Africa, the United Kingdom, and Germany who searched for Devil's Pool or Victoria Falls in the last 21 days and have not booked a Zambia stay.",
+      "headline": "The pool is open. The queues are not.",
+      "body": "In October the Zambezi drops and Livingstone Island takes small groups out to Devil's Pool. Search interest is high, and most weekday slots are still open — the swim at the lip, without the August queue.",
+      "cta": "Hold a weekday slot",
+      "offer": "15% off weekday Devil's Pool departures in October."
+    },
+    {
+      "slug": "livingstone-museum",
+      "month": 7,
+      "audience": "Travellers already planning a July Victoria Falls trip, plus visitors in Livingstone this month, who have not engaged with the museum.",
+      "headline": "Everyone is at the Falls. The museum is not.",
+      "body": "July fills the rainforest walk. In the town centre, the Livingstone Museum — archaeology and the story of the Falls — stays quiet in clear weather. A same-day offer turns a peak-season visitor into a second, uncrowded hour.",
+      "cta": "Add the museum today",
+      "offer": "Same-day museum entry free with a Falls walk ticket."
+    },
+    {
+      "slug": "mukuni-village",
+      "month": 10,
+      "audience": "Couples and small groups aged 25–50 planning a Victoria Falls trip who spend time with culture and community travel content.",
+      "headline": "The hour most Victoria Falls itineraries skip.",
+      "body": "October is low water and mid-week Livingstone is easy. Mukuni Village is a guided hour in the community that most bookings never add. Interest is real. The diary is not full.",
+      "cta": "Reserve the village morning",
+      "offer": "Village visit with lunch when booked seven days ahead."
+    },
+    {
+      "slug": "rhino-walk",
+      "month": 11,
+      "audience": "Wildlife travellers aged 30–55 in South Africa, the United Kingdom, and the United States who searched for a Victoria Falls safari or a walking safari in Zambia in the last 30 days.",
+      "headline": "The rhinos are here. The crowds left in August.",
+      "body": "November in Mosi-oa-Tunya is hot, dry, and quiet. The white rhino walk still goes out each morning. Travellers search for it, then book the viewpoint and leave the park half empty.",
+      "cta": "Book the morning walk",
+      "offer": "Weekday rhino walk with a picnic, at the standard walk price."
+    },
+    {
+      "slug": "zambezi-cruise",
+      "month": 3,
+      "audience": "Travellers in South Africa and Europe searching Victoria Falls during the green season, who have not bought a cruise.",
+      "headline": "High water, empty deck, same sunset.",
+      "body": "March is green season. The Zambezi is full, the sunset cruise still runs, and most of the seats stay open. People search the Falls and forget the river above them.",
+      "cta": "Take the March sunset",
+      "offer": "Second guest half price on the March sunset cruise."
+    }
+  ]
+}

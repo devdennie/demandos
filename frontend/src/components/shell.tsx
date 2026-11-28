@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { cn } from "@/components/ui";
+import { resetDemoLedger } from "@/lib/demo/ledger";
+
+const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
 
 const LINKS = [
   { href: "/", label: "Overview" },
@@ -14,9 +17,24 @@ const LINKS = [
   { href: "/roi", label: "Return" },
 ];
 
+function normalise(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
+  return pathname;
+}
+
 function isActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const current = normalise(pathname);
+  if (href === "/") return current === "/";
+  return current === href || current.startsWith(`${href}/`);
+}
+
+function resetDemo() {
+  const confirmed = window.confirm(
+    "Reset the demo? Campaigns, launches, and simulated bookings saved in this browser will be cleared.",
+  );
+  if (!confirmed) return;
+  resetDemoLedger();
+  window.location.reload();
 }
 
 function Mark() {
@@ -101,8 +119,17 @@ export function Shell({ children }: { children: ReactNode }) {
               <NavLinks pathname={pathname} onDark={false} />
             </div>
           </header>
-          <div className="border-b border-[var(--line)] bg-[var(--copper-soft)] px-4 py-2 text-sm text-[var(--ink)] sm:px-8 lg:px-10">
-            Simulated demo data · Victoria Falls, Zambia · Ad platforms and bookings here are not live.
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[var(--line)] bg-[var(--copper-soft)] px-4 py-2 text-sm text-[var(--ink)] sm:px-8 lg:px-10">
+            <p>Simulated demo data · Victoria Falls, Zambia · Ad platforms and bookings here are not live.</p>
+            {STATIC_DEMO ? (
+              <button
+                type="button"
+                onClick={resetDemo}
+                className="font-medium text-[var(--copper)] underline decoration-[var(--copper)] underline-offset-2"
+              >
+                Reset demo
+              </button>
+            ) : null}
           </div>
           <main id="main" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
             {children}
