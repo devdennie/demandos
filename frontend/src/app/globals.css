@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #efe6d6;
+  --ink: #17241c;
+  --muted: #3e5147;
+  --faint: #5c6d63;
+  --line: #ddcfb8;
+  --paper: #fbf6ee;
+  --paper-2: #f3eadc;
+  --deep: #12241c;
+  --deep-2: #1c3328;
+  --falls: #0f6b45;
+  --falls-deep: #0b4e33;
+  --copper: #9a4516;
+  --copper-soft: #f6e4d6;
+  --hot: #8a3412;
+  --hot-soft: #f8e6dc;
+  --watch: #7a5310;
+  --watch-soft: #f4ecd4;
+  --mist: #dceee4;
+  --good-soft: #e4f3eb;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit), "Outfit", sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-outfit), "Outfit", sans-serif;
+}
+
+::selection {
+  background: #efd0bb;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+.font-serif {
+  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+}
