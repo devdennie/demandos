@@ -1,0 +1,7 @@
+:HL["/demandos/_next/static/chunks/0o-__0egc5vb-.css","style"]
+:HL["/demandos/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demandos/_next/static/media/edb99fec956915f8-s.p.32sris142tqlb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"id","t":"d","k":"92","s":["new"]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"campaigns","h":96,"c":"$Q2"}]]
+0:{"b":"h5ckp6RCIBQZRIqEbRES7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
