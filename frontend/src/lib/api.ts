@@ -11,7 +11,19 @@ export class ApiError extends Error {
   }
 }
 
+const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  if (STATIC_DEMO) {
+    const { DemoError, handleDemoRequest } = await import("@/lib/demo/handle");
+    try {
+      return await handleDemoRequest<T>(path, init);
+    } catch (error) {
+      if (error instanceof DemoError) throw new ApiError(error.status, error.message);
+      throw error;
+    }
+  }
+
   let response: Response;
   try {
     response = await fetch(path, {
