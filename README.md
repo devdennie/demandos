@@ -53,7 +53,7 @@ The seed is built so the lead gap is Devil's Pool in October 2026 (score 71) and
 
 ## Run it
 
-You need Python 3.11 and Node.js 22 (or a current Node 20).
+You need Python 3.11 and Node.js 22 (or a current Node 20). `backend/.python-version` is 3.12, because that is the Python Vercel runs; the commands below stay on Python 3.11, and the same code runs on both.
 
 From the repository root, two terminals:
 
@@ -104,6 +104,31 @@ LLM_PROVIDER=auto
 
 `LLM_PROVIDER=template` forces the template even if a key is present. Optional model overrides: `OPENAI_MODEL` (default `gpt-4o-mini`) and `ANTHROPIC_MODEL` (default `claude-3-5-haiku-latest`). Restart the API after changing the file. Budgets suggested by a model are brought back into the pilot range of US$400–US$1,200.
 
+## Deploy to Vercel
+
+One Vercel project, imported from this repository, serves the site and the API. `vercel.json` builds Next.js from `frontend/` and FastAPI from `backend/`, then sends `/api` to FastAPI and every other path to Next.js. Do not split this into two projects, and do not set the root directory to `frontend/`.
+
+Local development is unchanged. `npm run dev` still proxies `/api` to port 8741, and `uvicorn` still uses `backend/data/demandos.db`.
+
+On the import screen:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | Repository root (`.`). Leave the default. Do not choose `frontend` or `backend`. |
+| Framework Preset | Other. If Next.js is preselected, change it to Other. |
+| Build Command | Empty |
+| Output Directory | Empty |
+| Install Command | Empty |
+| Environment variables | None |
+
+Leave `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` unset. With no key, campaign copy uses the built-in template. `LLM_PROVIDER=template` is optional; it keeps the template even if a key is added later.
+
+No runtime override is required. The web app is pinned to Node.js 22 (`frontend/.node-version`) and the API to Python 3.12 (`backend/.python-version`).
+
+Deploy, then open the production URL. If the site asks visitors to sign in with Vercel, turn off Deployment Protection for Production so the demo is public.
+
+The hosted database is SQLite at `/tmp/demandos.db`. A cold start creates that file and loads the Livingstone seed. Launching a campaign and recording bookings write to it, so the three-minute demo works on that instance. The file belongs to the instance: a replacement instance starts from the seed again, and two instances do not share a ledger. There is no hosted equivalent of `python seed.py`; a new instance is a clean demo.
+
 ## Three-minute demo
 
 Reset first with `python seed.py` if a previous run left campaigns in the ledger.
@@ -122,4 +147,4 @@ Reset first with `python seed.py` if a previous run left campaigns in the ledger
 
 ## What this demo does not do
 
-No accounts or multi-destination tenancy. No operational tools. No live Meta or Google connection. No real booking engine. No multi-touch attribution. No mobile app. One chart.
+No accounts or multi-destination tenancy. No operational tools. No live Meta or Google connection. No real booking engine. No multi-touch attribution. No mobile app. One chart. On the hosted demo, the ledger does not outlive the server instance that wrote it.

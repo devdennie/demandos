@@ -9,17 +9,15 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import init_db
+from app.database import ensure_ready
 from app.routes import router
-from app.seeding import seed_if_empty
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
-    seed_if_empty()
+    ensure_ready()
     yield
 
 

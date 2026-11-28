@@ -19,3 +19,6 @@ frontend/CLAUDE.md
 
 # OS
 .DS_Store
+
+# Vercel local link and build output
+.vercel/
