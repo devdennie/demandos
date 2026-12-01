@@ -41,8 +41,7 @@ export function RoiView() {
   }
 
   const totals = data.totals;
-  const perDollar =
-    totals.roas === null ? null : `${usd(totals.roas, 2)} back per US$1`;
+  const perDollar = totals.roas === null ? null : `${usd(totals.roas, 2)} back per US$1`;
 
   return (
     <div>
@@ -53,7 +52,7 @@ export function RoiView() {
       />
       <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">{data.attribution_note}</p>
 
-      <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <dl className="mt-10 grid grid-cols-2 gap-px bg-[var(--line)] lg:grid-cols-4">
         <Tile label="Spend" value={usd(totals.spend)} />
         <Tile label="Attributed revenue" value={usd(totals.revenue)} />
         <Tile label="ROI" value={roiLabel(totals.roi_pct)} hint={perDollar ?? undefined} />
@@ -62,21 +61,21 @@ export function RoiView() {
 
       {data.campaigns.length === 0 ? (
         <Panel className="mt-8">
-          <h2 className="font-serif text-2xl">Nothing launched yet.</h2>
+          <h2 className="font-serif text-3xl">Nothing launched yet.</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
             Build a gap campaign and launch it. The bars will show spend against attributed revenue.
             {data.draft_count > 0
               ? ` You have ${data.draft_count} draft${data.draft_count === 1 ? "" : "s"} that ${data.draft_count === 1 ? "is" : "are"} not on this chart until launch.`
               : ""}
           </p>
-          <Link href="/opportunities" className="mt-4 inline-block text-sm font-medium text-[var(--copper)]">
+          <Link href="/opportunities" className="mt-4 inline-block text-sm font-medium text-[var(--ink)] underline underline-offset-4">
             Choose a gap
           </Link>
         </Panel>
       ) : (
-        <Panel className="mt-8">
-          <h2 className="font-serif text-2xl">Spend and attributed revenue</h2>
-          <p className="mt-1 text-sm text-[var(--muted)]">
+        <Panel className="mt-8" tone="ledger">
+          <h2 className="font-serif text-3xl">Spend and attributed revenue</h2>
+          <p className="mt-1 text-sm text-[var(--ledger-muted)]">
             Dark is spend. Green is revenue credited to that campaign. Hover a pair for the ROI.
           </p>
           <div className="mt-4">
@@ -91,28 +90,14 @@ export function RoiView() {
               }))}
             />
           </div>
-          <p className="text-xs text-[var(--faint)]">US dollars. One chart for the whole demo.</p>
+          <p className="text-xs text-[var(--ledger-muted)]">US dollars. One chart for the whole demo.</p>
         </Panel>
       )}
-
-      {notice ? (
-        <p className="mt-4 rounded-xl bg-[var(--good-soft)] px-4 py-3 text-sm" role="status">
-          {notice}
-        </p>
-      ) : null}
-      {actionError ? (
-        <p className="mt-4 text-sm text-[var(--hot)]" role="alert">
-          {actionError}
-        </p>
-      ) : null}
 
       {data.campaigns.length > 0 ? (
         <ul className="mt-6 flex flex-col gap-3 md:hidden">
           {data.campaigns.map((campaign) => (
-            <li
-              key={campaign.id}
-              className="rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4"
-            >
+            <li key={campaign.id} className="border border-[var(--line)] bg-[var(--paper)] p-4">
               <p className="font-medium">{campaign.name}</p>
               <p className="text-sm text-[var(--muted)]">
                 {campaign.period_label} · {campaign.channel}
@@ -126,9 +111,7 @@ export function RoiView() {
                 disabled={pendingId === campaign.id}
                 onClick={() => simulate(campaign.id, campaign.typical_booking_usd, campaign.chart_label)}
               >
-                {pendingId === campaign.id
-                  ? "Recording…"
-                  : `Simulate booking · ${usd(campaign.typical_booking_usd)}`}
+                {pendingId === campaign.id ? "Recording…" : `Simulate booking · ${usd(campaign.typical_booking_usd)}`}
               </Button>
             </li>
           ))}
@@ -138,10 +121,8 @@ export function RoiView() {
       {data.campaigns.length > 0 ? (
         <div className="mt-6 hidden overflow-x-auto md:block">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <caption className="sr-only">
-              Launched campaigns with spend, attributed revenue, and ROI
-            </caption>
-            <thead className="text-xs uppercase tracking-[0.12em] text-[var(--faint)]">
+            <caption className="sr-only">Launched campaigns with spend, attributed revenue, and ROI</caption>
+            <thead className="text-[11px] uppercase tracking-[0.14em] text-[var(--faint)]">
               <tr>
                 <th className="py-2 pr-3 font-medium">Campaign</th>
                 <th className="py-2 pr-3 font-medium">Spend</th>
@@ -154,10 +135,7 @@ export function RoiView() {
               {data.campaigns.map((campaign) => {
                 const selected = highlight === String(campaign.id);
                 return (
-                  <tr
-                    key={campaign.id}
-                    className={selected ? "bg-[var(--mist)]" : undefined}
-                  >
+                  <tr key={campaign.id} className={selected ? "bg-white/5" : undefined}>
                     <td className="py-3 pr-3">
                       <Link href={`/campaigns/${campaign.id}`} className="font-medium">
                         {campaign.name}
@@ -173,9 +151,7 @@ export function RoiView() {
                       <Button
                         tone="falls"
                         disabled={pendingId === campaign.id}
-                        onClick={() =>
-                          simulate(campaign.id, campaign.typical_booking_usd, campaign.chart_label)
-                        }
+                        onClick={() => simulate(campaign.id, campaign.typical_booking_usd, campaign.chart_label)}
                       >
                         {pendingId === campaign.id
                           ? "Recording…"
@@ -189,15 +165,26 @@ export function RoiView() {
           </table>
         </div>
       ) : null}
+
+      {notice ? (
+        <p className="mt-4 border border-[var(--line)] bg-[var(--good-soft)] px-4 py-3 text-sm" role="status">
+          {notice}
+        </p>
+      ) : null}
+      {actionError ? (
+        <p className="mt-4 text-sm text-[var(--hot)]" role="alert">
+          {actionError}
+        </p>
+      ) : null}
     </div>
   );
 }
 
 function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--line)] bg-[var(--paper)] px-4 py-3">
-      <dt className="text-xs uppercase tracking-[0.12em] text-[var(--faint)]">{label}</dt>
-      <dd className="font-serif mt-1 text-2xl tabular-nums">{value}</dd>
+    <div className="bg-[var(--bg)] px-4 py-4">
+      <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--faint)]">{label}</dt>
+      <dd className="font-serif mt-2 text-3xl tabular-nums">{value}</dd>
       {hint ? <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p> : null}
     </div>
   );

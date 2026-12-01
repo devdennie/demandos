@@ -43,12 +43,12 @@ function RoiTooltip({ active, payload }: TooltipContentProps) {
   const point = readPoint(payload);
   if (!point) return null;
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 text-sm shadow-sm">
+    <div className="border border-[var(--ledger-line)] bg-[var(--ledger)] px-3 py-2 text-sm text-[var(--ledger-ink)] shadow-sm">
       <p className="font-medium">{point.name}</p>
-      <p className="mt-1 text-[var(--muted)]">Spend {usd(point.spend)}</p>
-      <p className="text-[var(--muted)]">Attributed revenue {usd(point.revenue)}</p>
+      <p className="mt-1 text-[var(--ledger-muted)]">Spend {usd(point.spend)}</p>
+      <p className="text-[var(--ledger-muted)]">Attributed revenue {usd(point.revenue)}</p>
       <p className="mt-1 font-medium">ROI {roiLabel(point.roi_pct)}</p>
-      <p className="text-[var(--faint)]">
+      <p className="text-[var(--ledger-muted)]">
         {point.bookings} attributed {point.bookings === 1 ? "booking" : "bookings"} · last-click
       </p>
     </div>
@@ -61,7 +61,7 @@ export function RoiChart({ points }: { points: RoiPoint[] }) {
     <div className="h-80 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={points} barGap={8} barCategoryGap="32%">
-          <CartesianGrid vertical={false} stroke="#e6d9c6" />
+          <CartesianGrid vertical={false} stroke="#e4d9c8" />
           <XAxis
             dataKey="chart_label"
             tick={{ fill: "#3e5147", fontSize: 12 }}
@@ -74,14 +74,14 @@ export function RoiChart({ points }: { points: RoiPoint[] }) {
             tickLine={false}
             width={48}
           />
-          <Tooltip content={RoiTooltip} cursor={{ fill: "rgba(18, 36, 28, 0.04)" }} />
-          <Legend />
-          <Bar dataKey="spend" name="Spend" fill="#12241c" radius={[4, 4, 0, 0]} maxBarSize={48} />
+          <Tooltip content={RoiTooltip} cursor={{ fill: "rgba(26, 33, 28, 0.06)" }} />
+          <Legend wrapperStyle={{ color: "#1a211c", fontSize: 12 }} />
+          <Bar dataKey="spend" name="Spend" fill="#1a211c" radius={[2, 2, 0, 0]} maxBarSize={48} />
           <Bar
             dataKey="revenue"
             name="Attributed revenue"
             fill="#0f6b45"
-            radius={[4, 4, 0, 0]}
+            radius={[2, 2, 0, 0]}
             maxBarSize={48}
           />
         </BarChart>

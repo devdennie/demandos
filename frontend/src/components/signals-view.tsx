@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 
-import { useResource } from "@/lib/api";
-import { categoryLabel, when } from "@/lib/format";
-import type { Signal, SignalsResponse } from "@/lib/types";
+import { AttractionCard } from "@/components/attraction-card";
 import { ErrorBlock, LoadingBlock, Meter, NextStep, PageHeader, Panel } from "@/components/ui";
+import { useResource } from "@/lib/api";
+import { categoryLabel, usd, when } from "@/lib/format";
+import type { Attraction, Signal, SignalsResponse } from "@/lib/types";
 
 const FEEDS = [
   {
@@ -41,14 +42,22 @@ export function SignalsView() {
   const [period, setPeriod] = useState("all");
   const [attraction, setAttraction] = useState("all");
 
-  const visible = useMemo(() => {
+  const groups = useMemo(() => {
     if (!data) return [];
-    return data.signals.filter((signal) => {
-      if (period !== "all" && signal.period_key !== period) return false;
-      if (attraction !== "all" && signal.attraction_slug !== attraction) return false;
-      return true;
-    });
+    return data.attractions
+      .filter((item) => attraction === "all" || item.slug === attraction)
+      .map((item) => ({
+        attraction: item,
+        signals: data.signals.filter((signal) => {
+          if (signal.attraction_slug !== item.slug) return false;
+          if (period !== "all" && signal.period_key !== period) return false;
+          return true;
+        }),
+      }))
+      .filter((group) => group.signals.length > 0);
   }, [data, period, attraction]);
+
+  const visibleCount = groups.reduce((sum, group) => sum + group.signals.length, 0);
 
   if (status === "loading") return <LoadingBlock label="Loading ingested signals…" />;
   if (status === "error" || !data) {
@@ -56,6 +65,7 @@ export function SignalsView() {
   }
 
   const season = data.periods.find((item) => item.key === period);
+  const singleMonth = groups.every((group) => group.signals.length === 1);
 
   return (
     <div>
@@ -70,7 +80,7 @@ export function SignalsView() {
         {data.periods.length} months · ingested {when(data.seeded_at)} UTC
       </p>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {FEEDS.map((feed) => (
           <Panel key={feed.title} className="p-4">
             <h2 className="font-medium">{feed.title}</h2>
@@ -79,13 +89,13 @@ export function SignalsView() {
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="text-sm">
           <span className="mb-1 block text-[var(--muted)]">Month</span>
           <select
             value={period}
             onChange={(event) => setPeriod(event.target.value)}
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 sm:w-56"
+            className="w-full border border-[var(--line)] bg-[var(--bg)] px-3 py-2 sm:w-56"
           >
             <option value="all">All months</option>
             {data.periods.map((item) => (
@@ -100,7 +110,7 @@ export function SignalsView() {
           <select
             value={attraction}
             onChange={(event) => setAttraction(event.target.value)}
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--paper)] px-3 py-2 sm:w-72"
+            className="w-full border border-[var(--line)] bg-[var(--bg)] px-3 py-2 sm:w-72"
           >
             <option value="all">All attractions</option>
             {data.attractions.map((item) => (
@@ -111,48 +121,19 @@ export function SignalsView() {
           </select>
         </label>
         <p className="text-sm text-[var(--muted)] sm:pb-2">
-          Showing {visible.length} of {data.signals.length}
+          Showing {visibleCount} of {data.signals.length}
         </p>
       </div>
 
       {season ? <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">{season.season_note}</p> : null}
 
-      <div className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-        {visible.map((signal) => (
-          <article
-            key={`${signal.attraction_slug}-${signal.period_key}`}
-            className="grid gap-4 py-5 md:grid-cols-[240px_1fr]"
-          >
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--faint)]">
-                {signal.period_label}
-              </p>
-              <h2 className="font-serif mt-1 text-xl leading-tight">{signal.attraction_name}</h2>
-              <p className="mt-1 text-sm text-[var(--muted)]">
-                {signal.place} · {categoryLabel(signal.category)}
-              </p>
-            </div>
-            <div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Meter label="Search interest" value={signal.search_interest} />
-                <Meter label="Crowd level" value={signal.crowd_level} />
-                <Meter label="Weather suitability" value={signal.weather_score} />
-                <Meter
-                  label="Booking rate"
-                  value={signal.booking_rate}
-                  suffix="%"
-                  note={`${signal.bookings} of ${signal.capacity}`}
-                />
-              </div>
-              <p className="mt-3 text-sm text-[var(--muted)]">Reading: {reading(signal)}</p>
-            </div>
-          </article>
+      <div className={singleMonth ? "mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2" : "mt-12 flex flex-col gap-16"}>
+        {groups.map((group) => (
+          <SignalCard key={group.attraction.slug} attraction={group.attraction} signals={group.signals} />
         ))}
       </div>
 
-      {visible.length === 0 ? (
-        <p className="mt-6 text-[var(--muted)]">No readings match those filters.</p>
-      ) : null}
+      {groups.length === 0 ? <p className="mt-6 text-[var(--muted)]">No readings match those filters.</p> : null}
 
       <NextStep
         href="/opportunities"
@@ -160,5 +141,53 @@ export function SignalsView() {
         note="The same readings, ranked. Hotspots are kept off the spend list."
       />
     </div>
+  );
+}
+
+function SignalCard({ attraction, signals }: { attraction: Attraction; signals: Signal[] }) {
+  const single = signals.length === 1 ? signals[0] : null;
+  return (
+    <AttractionCard
+      slug={attraction.slug}
+      eyebrow={`${attraction.place} · ${categoryLabel(attraction.category)}`}
+      title={attraction.name}
+      description={attraction.summary}
+      photoLabel={attraction.place}
+      balanced={Boolean(single)}
+      meta={
+        single ? (
+          <span>
+            Search {single.search_interest} · crowds {single.crowd_level} · weather {single.weather_score} ·{" "}
+            {single.bookings} of {single.capacity}
+          </span>
+        ) : (
+          <span>
+            {usd(attraction.typical_booking_usd)} typical · {signals.length} months
+          </span>
+        )
+      }
+    >
+      <div className="mt-5 flex flex-col gap-5">
+        {signals.map((signal) => (
+          <div key={signal.period_key} className="border-t border-[var(--line)] pt-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--faint)]">
+              {signal.period_label}
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <Meter label="Search interest" value={signal.search_interest} />
+              <Meter label="Crowd level" value={signal.crowd_level} />
+              <Meter label="Weather suitability" value={signal.weather_score} />
+              <Meter
+                label="Booking rate"
+                value={signal.booking_rate}
+                suffix="%"
+                note={`${signal.bookings} of ${signal.capacity}`}
+              />
+            </div>
+            <p className="mt-3 text-sm text-[var(--muted)]">Reading: {reading(signal)}</p>
+          </div>
+        ))}
+      </div>
+    </AttractionCard>
   );
 }
