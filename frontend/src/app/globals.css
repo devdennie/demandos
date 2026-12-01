@@ -1,33 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #efe6d6;
-  --ink: #17241c;
-  --muted: #3e5147;
-  --faint: #5c6d63;
-  --line: #ddcfb8;
-  --paper: #fbf6ee;
-  --paper-2: #f3eadc;
-  --deep: #12241c;
-  --deep-2: #1c3328;
-  --falls: #0f6b45;
-  --falls-deep: #0b4e33;
-  --copper: #9a4516;
-  --copper-soft: #f6e4d6;
-  --hot: #8a3412;
-  --hot-soft: #f8e6dc;
-  --watch: #7a5310;
-  --watch-soft: #f4ecd4;
-  --mist: #dceee4;
-  --good-soft: #e4f3eb;
-  color-scheme: light;
+  --bg: #0b1020;
+  --ink: #f4f0e8;
+  --muted: #b7b2a8;
+  --faint: #8f8b83;
+  --line: rgba(244, 240, 232, 0.14);
+  --paper: #12182a;
+  --paper-2: #1a2236;
+  --deep: #f4f0e8;
+  --deep-2: #e6e0d4;
+  --falls: #d7c4a3;
+  --falls-deep: #e7d7bc;
+  --copper: #d7c4a3;
+  --copper-soft: rgba(215, 196, 163, 0.12);
+  --hot: #f0b5a4;
+  --hot-soft: rgba(176, 72, 52, 0.22);
+  --watch: #ead7a4;
+  --watch-soft: rgba(176, 140, 64, 0.18);
+  --mist: rgba(120, 158, 136, 0.16);
+  --good: #b7d7c4;
+  --good-soft: rgba(80, 140, 110, 0.2);
+  --ledger: #f6f1e8;
+  --ledger-ink: #1a211c;
+  --ledger-muted: #3e5147;
+  --ledger-line: #e4d9c8;
+  color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: var(--font-outfit), "Outfit", sans-serif;
-  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
   --color-background: var(--bg);
   --color-foreground: var(--ink);
+}
+
+html {
+  background: var(--bg);
 }
 
 body {
@@ -37,7 +46,8 @@ body {
 }
 
 ::selection {
-  background: #efd0bb;
+  background: #3a3428;
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -46,5 +56,15 @@ body {
 }
 
 .font-serif {
-  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+select {
+  background-color: var(--bg);
+  color: var(--ink);
 }

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { AdProof } from "@/components/ad-proof";
-import { Badge, Button, ClassBadge, ErrorBlock, LoadingBlock, Panel } from "@/components/ui";
+import { PlacePhoto } from "@/components/place-photo";
+import { Badge, Button, buttonClass, ClassBadge, ErrorBlock, Eyebrow, LoadingBlock, Panel } from "@/components/ui";
 import { api, useResource } from "@/lib/api";
 import { generatorLabel, roiLabel, usd } from "@/lib/format";
 import type { CampaignDetail } from "@/lib/types";
@@ -39,66 +40,75 @@ export function CampaignView({ id }: { id: string }) {
 
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--copper)]">
-        03 · Campaign
-      </p>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        <ClassBadge classification={data.classification} />
-        <Badge tone={launched ? "live" : "draft"}>{launched ? "Live · simulated" : "Draft"}</Badge>
-        <span className="text-sm text-[var(--muted)]">Score {data.score}</span>
-      </div>
-      <h1 className="font-serif mt-3 text-4xl leading-tight sm:text-5xl">{data.attraction_name}</h1>
-      <p className="mt-2 text-lg text-[var(--muted)]">
-        {data.place} · {data.period_label}
-      </p>
-      <p className="mt-3 max-w-2xl text-[var(--muted)]">{data.headline_reason}</p>
+      <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+        <PlacePhoto
+          slug={data.attraction_slug}
+          label={data.place}
+          priority
+          className="aspect-[16/10] lg:aspect-[4/5]"
+          imageClassName={data.attraction_slug === "devils-pool" ? "object-[center_64%] lg:object-[center_48%]" : undefined}
+        />
+        <div>
+          <Eyebrow>03 · Campaign</Eyebrow>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <ClassBadge classification={data.classification} />
+            <Badge tone={launched ? "live" : "draft"}>{launched ? "Live · simulated" : "Draft"}</Badge>
+            <span className="text-sm text-[var(--muted)]">Score {data.score}</span>
+          </div>
+          <h1 className="font-serif mt-3 text-5xl leading-[0.95]">{data.attraction_name}</h1>
+          <p className="mt-3 text-lg text-[var(--muted)]">
+            {data.place} · {data.period_label}
+          </p>
+          <p className="mt-3 max-w-xl text-[var(--muted)]">{data.headline_reason}</p>
 
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <AdProof campaign={data} />
-        <div className="flex flex-col gap-4">
-          <Panel>
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--faint)]">Audience</h2>
-            <p className="mt-2 leading-relaxed">{data.audience_segment}</p>
-          </Panel>
-          <Panel>
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--faint)]">Offer</h2>
-            <p className="mt-2 leading-relaxed">{data.offer}</p>
-          </Panel>
-          <Panel>
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--faint)]">
-              Pilot budget
-            </h2>
-            <p className="font-serif mt-1 text-4xl tabular-nums">{usd(data.budget_usd)}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              {launched
-                ? `${usd(data.spend_usd)} is counted as spend. Attributed revenue ${usd(data.revenue_usd)}. ROI ${roiLabel(data.roi_pct)}.`
-                : "Launch marks this figure as spend inside the demo. No ad platform is called."}
-            </p>
-          </Panel>
-          <Panel>
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--faint)]">
-              Why this brief
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{data.rationale}</p>
-            <p className="mt-3 text-sm text-[var(--faint)]">
-              {generatorLabel(data.generator)}. {data.generator_note}
-            </p>
-          </Panel>
+          <div className="mt-6">
+            <AdProof campaign={data} />
+          </div>
+
           {actionError ? (
-            <p className="text-sm text-[var(--hot)]" role="alert">
+            <p className="mt-4 text-sm text-[var(--hot)]" role="alert">
               {actionError}
             </p>
           ) : null}
-          {launched ? (
-            <Link href={`/roi?campaign=${data.id}`}>
-              <Button tone="falls">Open the ROI dashboard</Button>
-            </Link>
-          ) : (
-            <Button onClick={launch} disabled={pending}>
-              {pending ? "Launching…" : "Launch campaign (simulated)"}
-            </Button>
-          )}
+          <div className="mt-4">
+            {launched ? (
+              <Link href={`/roi?campaign=${data.id}`} className={buttonClass("falls")}>
+                Open the ROI dashboard
+              </Link>
+            ) : (
+              <Button onClick={launch} disabled={pending}>
+                {pending ? "Launching…" : "Launch campaign (simulated)"}
+              </Button>
+            )}
+          </div>
         </div>
+      </div>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <Panel>
+          <Eyebrow>Audience</Eyebrow>
+          <p className="mt-2 leading-relaxed">{data.audience_segment}</p>
+        </Panel>
+        <Panel>
+          <Eyebrow>Offer</Eyebrow>
+          <p className="mt-2 leading-relaxed">{data.offer}</p>
+        </Panel>
+        <Panel>
+          <Eyebrow>Pilot budget</Eyebrow>
+          <p className="font-serif mt-2 text-5xl tabular-nums">{usd(data.budget_usd)}</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            {launched
+              ? `${usd(data.spend_usd)} is counted as spend. Attributed revenue ${usd(data.revenue_usd)}. ROI ${roiLabel(data.roi_pct)}.`
+              : "Launch marks this figure as spend inside the demo. No ad platform is called."}
+          </p>
+        </Panel>
+        <Panel>
+          <Eyebrow>Why this brief</Eyebrow>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{data.rationale}</p>
+          <p className="mt-3 text-sm text-[var(--faint)]">
+            {generatorLabel(data.generator)}. {data.generator_note}
+          </p>
+        </Panel>
       </div>
     </div>
   );

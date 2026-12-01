@@ -3,7 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { Button, ClassBadge, ErrorBlock, LoadingBlock, Meter, PageHeader, Panel } from "@/components/ui";
+import { PlacePhoto } from "@/components/place-photo";
+import { Button, ClassBadge, ErrorBlock, Eyebrow, LoadingBlock, Meter, Panel } from "@/components/ui";
 import { api, useResource } from "@/lib/api";
 import { usd } from "@/lib/format";
 import type { CampaignDetail, Opportunity } from "@/lib/types";
@@ -46,57 +47,77 @@ export function CampaignBuilder() {
   }
 
   return (
-    <div>
-      <PageHeader
-        kicker="03 · Campaign"
-        title={data.attraction_name}
-        lede={`${data.place} · ${data.period_label}. ${data.headline_reason}`}
+    <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+      <PlacePhoto
+        slug={data.attraction_slug}
+        label={data.place}
+        priority
+        className="aspect-[16/10] lg:aspect-[4/5]"
+        imageClassName={data.attraction_slug === "devils-pool" ? "object-[center_64%] lg:object-[center_48%]" : undefined}
       />
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <ClassBadge classification={data.classification} />
-        <span className="font-serif text-3xl tabular-nums text-[var(--copper)]">{data.score}</span>
-        <span className="text-sm text-[var(--muted)]">
-          Typical booking {usd(data.typical_booking_usd)} · party of {data.typical_party}
-        </span>
-      </div>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <Meter label="Intent gap" value={data.intent_gap} />
-        <Meter label="Experience gap" value={data.experience_gap} />
-      </div>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{data.season_note}</p>
-
-      <Panel className="mt-6">
-        {data.campaign_id ? (
-          <>
-            <p>This gap already has a campaign.</p>
-            <Button className="mt-4" onClick={() => router.push(`/campaigns/${data.campaign_id}`)}>
-              Open the campaign
-            </Button>
-          </>
-        ) : blocked ? (
-          <p>{data.headline_reason} DemandOS will not draft spend for it.</p>
-        ) : (
-          <>
-            <p>
-              {data.classification === "watch"
-                ? "This is a watch, not the first dollar. You can still draft a small test."
-                : "Generate a brief for this gap only: audience, channel, copy, offer, and a pilot budget."}
+      <div>
+        <Eyebrow>03 · Campaign</Eyebrow>
+        <h1 className="font-serif mt-3 text-5xl leading-[0.95] sm:text-6xl">{data.attraction_name}</h1>
+        <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">
+          {data.place} · {data.period_label}. {data.headline_reason}
+        </p>
+        <div className="mt-4 flex flex-wrap items-end gap-4">
+          <ClassBadge classification={data.classification} />
+          <p className="text-right">
+            <span className="font-serif block text-5xl leading-none tabular-nums">{data.score}</span>
+            <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--faint)]">
+              Score
+            </span>
+          </p>
+          {data.classification === "hotspot" ? (
+            <p className="text-right text-[var(--hot)]">
+              <span className="font-serif block text-5xl leading-none tabular-nums">{data.saturation}</span>
+              <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.16em]">Saturation</span>
             </p>
-            <p className="mt-2 text-sm text-[var(--faint)]">
-              With no API key, the template generator writes it. The same gap always produces the same brief.
-            </p>
-            {actionError ? (
-              <p className="mt-3 text-sm text-[var(--hot)]" role="alert">
-                {actionError}
+          ) : null}
+          <span className="text-sm text-[var(--muted)]">
+            Typical booking {usd(data.typical_booking_usd)} · party of {data.typical_party}
+          </span>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <Meter label="Intent gap" value={data.intent_gap} />
+          <Meter label="Experience gap" value={data.experience_gap} />
+        </div>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{data.season_note}</p>
+
+        <Panel className="mt-6">
+          {data.campaign_id ? (
+            <>
+              <p>This gap already has a campaign.</p>
+              <Button className="mt-4" onClick={() => router.push(`/campaigns/${data.campaign_id}`)}>
+                Open the campaign
+              </Button>
+            </>
+          ) : blocked ? (
+            <p>{data.headline_reason} DemandOS will not draft spend for it.</p>
+          ) : (
+            <>
+              <p>
+                {data.classification === "watch"
+                  ? "This is a watch, not the first dollar. You can still draft a small test."
+                  : "Generate a brief for this gap only: audience, channel, copy, offer, and a pilot budget."}
               </p>
-            ) : null}
-            <Button className="mt-4" onClick={generate} disabled={pending}>
-              {pending ? "Writing the brief…" : "Generate campaign"}
-            </Button>
-          </>
-        )}
-      </Panel>
+              <p className="mt-2 text-sm text-[var(--faint)]">
+                With no API key, the template generator writes it. The same gap always produces the same brief.
+              </p>
+              {actionError ? (
+                <p className="mt-3 text-sm text-[var(--hot)]" role="alert">
+                  {actionError}
+                </p>
+              ) : null}
+              <Button className="mt-4" onClick={generate} disabled={pending}>
+                {pending ? "Writing the brief…" : "Generate campaign"}
+              </Button>
+            </>
+          )}
+        </Panel>
+      </div>
     </div>
   );
 }

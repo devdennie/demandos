@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 
 import { Shell } from "@/components/shell";
@@ -11,9 +11,10 @@ const outfit = Outfit({
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  weight: ["500", "600"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="en-GB" className={`${outfit.variable} ${display.variable} h-full antialiased`}>
       <body className="min-h-full">
         <Suspense fallback={<div className="min-h-screen bg-[var(--bg)]" />}>
           <Shell>{children}</Shell>

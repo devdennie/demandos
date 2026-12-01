@@ -8,37 +8,33 @@ export function cn(...parts: Array<string | false | null | undefined>): string {
 }
 
 const TONES = {
-  deep: "bg-[var(--deep)] text-[var(--paper)] hover:bg-[var(--deep-2)]",
-  falls: "bg-[var(--falls)] text-white hover:bg-[var(--falls-deep)]",
-  ghost:
-    "border border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--paper-2)]",
+  deep: "bg-[var(--ink)] text-[var(--bg)] hover:bg-white",
+  falls: "bg-[var(--ink)] text-[var(--bg)] hover:bg-white",
+  ghost: "border border-[var(--line)] bg-transparent text-[var(--ink)] hover:bg-white/5",
 } as const;
+
+const BUTTON =
+  "inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50";
+
+export function buttonClass(tone: keyof typeof TONES = "deep", className?: string): string {
+  return cn(BUTTON, TONES[tone], className);
+}
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: keyof typeof TONES;
 };
 
 export function Button({ tone = "deep", className, type = "button", ...props }: ButtonProps) {
-  return (
-    <button
-      type={type}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
-        TONES[tone],
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <button type={type} className={buttonClass(tone, className)} {...props} />;
 }
 
 const BADGE = {
-  gap: "bg-[var(--mist)] text-[var(--falls-deep)]",
+  gap: "bg-[var(--mist)] text-[#d7efe4]",
   hotspot: "bg-[var(--hot-soft)] text-[var(--hot)]",
   watch: "bg-[var(--watch-soft)] text-[var(--watch)]",
-  steady: "bg-[var(--paper-2)] text-[var(--muted)]",
-  neutral: "bg-[var(--paper-2)] text-[var(--muted)]",
-  live: "bg-[var(--good-soft)] text-[var(--falls-deep)]",
+  steady: "bg-white/10 text-[var(--muted)]",
+  neutral: "bg-white/10 text-[var(--muted)]",
+  live: "bg-[var(--good-soft)] text-[var(--good)]",
   draft: "bg-[var(--copper-soft)] text-[var(--copper)]",
 } as const;
 
@@ -50,22 +46,23 @@ export function Badge({
   children: ReactNode;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium",
-        BADGE[tone],
-      )}
-    >
+    <span className={cn("inline-flex items-center px-2.5 py-1 text-[11px] font-medium tracking-wide", BADGE[tone])}>
       {children}
     </span>
   );
 }
 
 export function ClassBadge({ classification }: { classification: string }) {
-  const tone = (["gap", "hotspot", "watch", "steady"] as const).find(
-    (item) => item === classification,
-  );
+  const tone = (["gap", "hotspot", "watch", "steady"] as const).find((item) => item === classification);
   return <Badge tone={tone ?? "neutral"}>{classLabel(classification)}</Badge>;
+}
+
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={cn("text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--faint)]", className)}>
+      {children}
+    </p>
+  );
 }
 
 export function Meter({
@@ -82,7 +79,7 @@ export function Meter({
   const width = Math.max(0, Math.min(100, value));
   return (
     <div>
-      <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
+      <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
         <span className="text-[var(--muted)]">{label}</span>
         <span className="tabular-nums font-medium">
           {value}
@@ -90,8 +87,8 @@ export function Meter({
           {note ? <span className="ml-2 font-normal text-[var(--faint)]">{note}</span> : null}
         </span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--paper-2)]">
-        <div className="h-full rounded-full bg-[var(--deep)]" style={{ width: `${width}%` }} />
+      <div className="h-1 overflow-hidden bg-white/15">
+        <div className="h-full bg-[var(--ink)]" style={{ width: `${width}%` }} />
       </div>
     </div>
   );
@@ -108,24 +105,20 @@ export function PageHeader({
 }) {
   return (
     <header className="max-w-3xl">
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--copper)]">{kicker}</p>
-      <h1 className="font-serif mt-2 text-4xl leading-[1.05] text-[var(--ink)] sm:text-5xl">{title}</h1>
-      <p className="mt-4 text-lg leading-relaxed text-[var(--muted)]">{lede}</p>
+      <Eyebrow>{kicker}</Eyebrow>
+      <h1 className="font-serif mt-3 text-5xl leading-[0.95] sm:text-6xl">{title}</h1>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">{lede}</p>
     </header>
   );
 }
 
 export function LoadingBlock({ label }: { label: string }) {
-  return (
-    <p className="rounded-2xl border border-dashed border-[var(--line)] bg-[var(--paper)] px-5 py-8 text-[var(--muted)]">
-      {label}
-    </p>
-  );
+  return <p className="border border-dashed border-[var(--line)] px-5 py-10 text-[var(--muted)]">{label}</p>;
 }
 
 export function ErrorBlock({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="rounded-2xl border border-[var(--line)] bg-[var(--hot-soft)] px-5 py-6" role="alert">
+    <div className="border border-[var(--line)] bg-[var(--hot-soft)] px-5 py-6" role="alert">
       <p className="font-medium text-[var(--hot)]">This screen could not load.</p>
       <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">{message}</p>
       {onRetry ? (
@@ -141,25 +134,39 @@ export function NextStep({ href, label, note }: { href: string; label: string; n
   return (
     <Link
       href={href}
-      className="mt-12 flex items-center justify-between gap-4 rounded-2xl border border-[var(--line)] bg-[var(--paper)] px-5 py-4 transition-colors hover:bg-[var(--paper-2)]"
+      className="mt-16 flex items-center justify-between gap-4 border-t border-[var(--line)] pt-6 hover:text-white"
     >
       <span>
-        <span className="block text-xs font-medium uppercase tracking-[0.14em] text-[var(--faint)]">
-          Next
-        </span>
-        <span className="font-serif mt-1 block text-2xl">{label}</span>
-        <span className="mt-1 block text-sm text-[var(--muted)]">{note}</span>
+        <Eyebrow>Next</Eyebrow>
+        <span className="font-serif mt-2 block text-4xl leading-none">{label}</span>
+        <span className="mt-2 block text-sm text-[var(--muted)]">{note}</span>
       </span>
-      <span aria-hidden="true" className="text-2xl text-[var(--copper)]">
+      <span aria-hidden="true" className="font-serif text-4xl">
         →
       </span>
     </Link>
   );
 }
 
-export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+export function Panel({
+  children,
+  className,
+  tone = "dark",
+}: {
+  children: ReactNode;
+  className?: string;
+  tone?: "dark" | "ledger";
+}) {
   return (
-    <section className={cn("rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-5", className)}>
+    <section
+      className={cn(
+        "border p-5",
+        tone === "ledger"
+          ? "border-[var(--ledger-line)] bg-[var(--ledger)] text-[var(--ledger-ink)]"
+          : "border-[var(--line)] bg-[var(--paper)]",
+        className,
+      )}
+    >
       {children}
     </section>
   );

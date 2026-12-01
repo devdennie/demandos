@@ -8,6 +8,9 @@ const api = process.env.DEMAND_OS_API ?? "http://127.0.0.1:8741";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   devIndicators: false,
+  // The image optimizer is not available in a static export. Local and Vercel
+  // builds keep the default optimizer; Pages serves the files from public/.
+  ...(staticDemo ? { images: { unoptimized: true } } : {}),
   ...(staticDemo
     ? {
         output: "export",
